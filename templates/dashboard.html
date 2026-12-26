@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome, {{ user }}</h2>
+
+
+
+
+<div class="card">
+    <h3>Resume Analyser</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="resume" placeholder="Paste your resume (optional)"></textarea>
+        <p>OR upload file:</p>
+        <input type="file" name="file">
+        <input name="role" placeholder="What do you want to become? (e.g. Software Developer)">
+        <button type="submit">Analyze</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="result-container">
+    {% if result.error %}
+        <p style="color:#ff4d8d; font-size:13px;">⚠ {{ result.error }}</p>
+    {% endif %}
+
+    <h3>✦ Current Skills</h3>
+    <div class="tags-wrap">
+        {% for s in result.get("skills", []) %}
+            <span class="tag tag-skill">● {{ s }}</span>
+        {% else %}
+            <span style="color:rgba(255,255,255,0.3);font-size:13px;">No skills found</span>
+        {% endfor %}
+    </div>
+
+    <h3>✦ Missing Skills</h3>
+    <div class="tags-wrap">
+        {% for s in result.get("missing_skills", []) %}
+            <span class="tag tag-missing">✕ {{ s }}</span>
+        {% else %}
+            <span style="color:rgba(255,255,255,0.3);font-size:13px;">Nothing missing!</span>
+        {% endfor %}
+    </div>
+
+    <h3>✦ Learning Roadmap</h3>
+    <div class="tags-wrap">
+        {% for s in result.get("roadmap", []) %}
+            <span class="tag tag-roadmap">→ {{ s }}</span>
+        {% else %}
+            <span style="color:rgba(255,255,255,0.3);font-size:13px;">No roadmap generated</span>
+        {% endfor %}
+    </div>
+
+    <h3>✦ Interview Questions</h3>
+    <div class="tags-wrap">
+        {% for s in result.get("interview_questions", []) %}
+            <span class="tag tag-interview">? {{ s }}</span>
+        {% else %}
+            <span style="color:rgba(255,255,255,0.3);font-size:13px;">No questions generated</span>
+        {% endfor %}
+    </div>    
+
+</div>
+{% endif %} 
+
+<script>
+    document.getElementById("analyze-form").addEventListener("submit", function() {
+        document.getElementById("loading-overlay").classList.add("active");
+    });
+</script>
+
+{% endblock %}

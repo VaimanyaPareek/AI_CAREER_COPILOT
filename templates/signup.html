@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+        <p class="sub-text">Start your AI Career Journey</p>
+
+        <form method="POST">
+
+            <!-- Email -->
+            <div class="input-group">
+                <input type="email" name="email" required>
+                <label>Email Address</label>
+                <span class="underline"></span>
+                <small class="error-msg"></small>
+            </div>
+
+            <!-- Password -->
+            <div class="input-group password-group">
+                <input type="password" name="password" id="password" required minlength="6">
+                <label>Create Password</label>
+                <span class="underline"></span>
+                <span class="toggle-pass" onclick="togglePassword()">👁</span>
+                <small class="error-msg"></small>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="input-group password-group">
+                <input type="password" id="confirm_password" required minlength="6">
+                <label>Confirm Password</label>
+                <span class="underline"></span>
+                <span class="toggle-pass" onclick="toggleConfirm()">👁</span>
+                <small class="error-msg" id="confirm-error"></small>
+            </div>
+
+
+            <p class="sub-text">Use at least 6 characters</p>
+
+            <button type="submit">Signup</button>
+        </form>
+
+        <p class="switch-auth">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+    </div>
+</div>
+
+<script>
+    function toggleConfirm() {
+        const c = document.getElementById("confirm_password");
+        c.type = c.type === "password" ? "text" : "password";
+    }
+
+    function checkPasswords() {
+        const pass = document.getElementById("password").value;
+        const confirm = document.getElementById("confirm_password").value;
+        const error = document.getElementById("confirm-error");
+
+        if (pass !== confirm) {
+            error.textContent = "Passwords do not match!";
+            return false; // form submit nahi hoga
+        }
+        error.textContent = "";
+        return true;
+    }
+</script>
+
+{% endblock %}

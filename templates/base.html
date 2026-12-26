@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Copilot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">AI Copilot</h2>
+            <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/history">📜 History</a>
+            <a href="/logout">🚪 Logout</a>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main">
+
+            <header>
+                <nav>
+                    <h1>AI Career Copilot</h1>
+                </nav>
+            </header>
+
+            <main class="container">
+                {% block content %}{% endblock %}
+            </main>
+
+        </div>  {# ← closes .main #}
+
+    </div>  {# ← closes .layout #}
+
+    <script>
+        function togglePassword() {
+            const pass = document.getElementById("password");
+            pass.type = pass.type === "password" ? "text" : "password";
+        }
+
+        document.querySelectorAll(".input-group input").forEach(input => {
+            input.addEventListener("input", function () {
+                const error = this.parentElement.querySelector(".error-msg");
+                if (this.type === "email") {
+                    error.textContent = !this.value.includes("@") ? "Enter valid email" : "";
+                }
+                if (this.type === "password") {
+                    error.textContent = this.value.length < 6 ? "Minimum 6 characters required" : "";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
