@@ -1,15 +1,20 @@
+import os
+import certifi
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "mysql+pymysql://FXiVJHMPE5VBcZD.root:iYm13IRpMxuKvn91@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test?ssl_verify_cert=true&ssl_verify_identity=true"
+load_dotenv()
+DATABASE_URL = os.environ["DATABASE_URL"]
 
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
     connect_args={
-        "ssl": {
-            "ca": "C:\\Users\\DEll\\Downloads\\isgrootx1.pem"  # ← ssl_ca goes here
-        }
+        "ssl_ca":certifi.where(),
+        "ssl_verify_cert":True,
+        "ssl_verify_identity":True,
+
     }
 )
 
