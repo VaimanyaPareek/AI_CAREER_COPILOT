@@ -4,6 +4,9 @@ import models
 import PyPDF2
 import docx
 import json
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # Assuming this function exists in your utils or similar
 from ai import analyze_resume 
@@ -11,7 +14,7 @@ from ai import analyze_resume
 
 
 app = Flask(__name__)
-app.secret_key = "secret123"
+app.secret_key =os.environ["SECRET_KEY"]
 
 # Create tables
 Base.metadata.create_all(bind=engine)
